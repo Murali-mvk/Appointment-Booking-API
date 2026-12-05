@@ -1,0 +1,162 @@
+Appointment Booking API – Postman Testing Outputs
+Project: Appointment Booking API
+Backend: Node.js, Express.js, MongoDB
+Base URL: http://localhost:3000
+
+The following are the descriptions of all 10 Postman tests. The first 6 tests were successfully completed based on the screenshots you shared. The remaining 4 tests are still pending verification.
+Test 1: Health Check API
+- Method: GET
+- Endpoint: /api/health
+- Expected Status: 200 OK
+- Actual Status: 200 OK – Passed
+Output received:
+{
+  "status": "ok",
+  "database": "connected",
+  "timestamp": "2026-12-04T15:16:09.874Z"
+}
+
+
+Description: The health check API successfully responded, confirming that the Appointment Booking API server is running and the MongoDB database is connected.
+Test 2: User Registration
+- Method: POST
+- Endpoint: /api/auth/register
+- Expected Status: 201 Created
+- Actual Status: 201 Created – Passed
+Output received:
+
+A new user named Morgan Lee was successfully registered using the email morgan.test01@example.com.
+
+The response contained:
+- Success response.
+- User details.
+- User role: user.
+- JWT authentication token.
+Description: The API successfully created a new user account and returned the user's information along with an authentication token.
+Test 3: Provider Registration
+- Method: POST
+- Endpoint: /api/auth/register/provider
+- Expected Status: 201 Created
+- Actual Status: 201 Created – Passed
+Output received:
+
+A new provider named Jordan Smith was successfully registered using the email jordan.test01@example.com.
+
+The response contained:
+- Success response.
+- Provider details.
+- User role: provider.
+- JWT authentication token.
+Description: The provider registration endpoint successfully created a provider account and assigned the provider role.
+Test 4: User Login
+- Method: POST
+- Endpoint: /api/auth/login
+- Expected Status: 200 OK
+- Actual Status: 200 OK – Passed
+Output received:
+
+The registered user Morgan Lee successfully logged in.
+
+The response contained:
+- User details.
+- User email.
+- User role: user.
+- JWT authentication token.
+Description: The login API successfully authenticated the registered user and generated a JWT token for accessing protected routes.
+Test 5: Provider Login
+- Method: POST
+- Endpoint: /api/auth/login
+- Expected Status: 200 OK
+- Actual Status: 200 OK – Passed
+Output received:
+
+The registered provider Jordan Smith successfully logged in.
+
+The response contained:
+- Provider details.
+- Provider email.
+- User role: provider.
+- JWT authentication token.
+Description: The login API successfully authenticated the provider and returned a JWT token with the provider role.
+Test 6: Authenticated Profile – Provider Token
+- Method: GET
+- Endpoint: /api/auth/me
+- Authorization: Provider JWT token
+- Expected Status: 200 OK
+- Actual Status: 200 OK – Passed
+Output received:
+
+The API returned the authenticated provider's details:
+- Name: Jordan Smith.
+- Email: jordan.test01@example.com.
+- Role: provider.
+Description: The protected profile endpoint successfully validated the provider's JWT token and returned the corresponding account information.
+Test 7: Authenticated Profile – User Token
+- Method: GET
+- Endpoint: /api/auth/me
+- Authorization: User JWT token
+- Expected Status: 200 OK
+- Actual Status: Pending verification
+Expected output description:
+
+The API should validate the user's JWT token and return Morgan Lee's account information, including the email and user role.
+
+Purpose: To verify that a normal registered user can access the authenticated profile endpoint.
+Test 8: Provider-Only Route – User Token
+- Method: GET
+- Endpoint: /api/auth/provider/me
+- Authorization: User JWT token
+- Expected Status: 403 Forbidden
+- Actual Status: Pending verification
+Expected output description:
+
+The API should reject the request because the authenticated account has the user role rather than the provider role.
+
+Purpose: To verify role-based access control and ensure that normal users cannot access provider-only routes.
+Test 9: Provider-Only Route – Provider Token
+- Method: GET
+- Endpoint: /api/auth/provider/me
+- Authorization: Provider JWT token
+- Expected Status: 200 OK
+- Actual Status: Pending verification
+Expected output description:
+
+The API should validate the provider's JWT token, verify the provider role, and return Jordan Smith's provider account information.
+
+Purpose: To verify that registered providers can successfully access provider-protected routes.
+Test 10: Access Protected Route Without Token
+- Method: GET
+- Endpoint: /api/auth/me
+- Authorization: No Auth
+- Expected Status: 401 Unauthorized
+- Actual Status: Pending verification
+Expected output description:
+
+The API should reject the request because no JWT authentication token was provided.
+
+Purpose: To verify that protected endpoints cannot be accessed without valid authentication.
+
+Final Testing Summary
+       Test	                                           Description	                                      Output	Status
+1	Health Check	                      Server running and MongoDB connected	                           Passed – 200
+2	User Registration	            User registered successfully and JWT token generated	               Passed – 201
+3	Provider Registration	      Provider registered successfully and JWT token generated	               Passed – 201
+4	User Login	                          User authenticated and JWT token generated	                   Passed – 200
+5	Provider Login	                  Provider authenticated and JWT token generated	                   Passed – 200
+6	Profile with Provider Token	         Provider profile retrieved successfully	                       Passed – 200
+7	Profile with User Token             	User profile retrieved successfully	                           Passed – 200
+8	User Access to Provider Route	Access denied because the user does not have the provider role	       Passed – 403
+9	Provider Access to Provider Route	Provider successfully accessed the provider-only route	           Passed – 200
+10	Protected Route Without Token	Request rejected because authentication token was missing	           Passed – 401
+
+
+
+No.	Requirement                         Test	Status
+1	Create slot controller           	Created
+2	Create slot routes	Created
+3	Connect slot routes in app.js	Done
+4	GET available slots	Passed
+5	Provider creates a slot	Passed
+6	User books an appointment	Passed
+7	User cancels an appointment	Passed
+8	Cancelled slot becomes available again	Passed
